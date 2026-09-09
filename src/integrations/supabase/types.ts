@@ -14,13 +14,582 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      clients: {
+        Row: {
+          address: string | null
+          client_name: string
+          company_id: string
+          contact_person: string | null
+          created_at: string
+          deleted_at: string | null
+          email: string | null
+          id: string
+          notes: string | null
+          phone: string | null
+          postal_code: string | null
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          client_name: string
+          company_id: string
+          contact_person?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          email?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          postal_code?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          client_name?: string
+          company_id?: string
+          contact_person?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          email?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          postal_code?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clients_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      companies: {
+        Row: {
+          address: string | null
+          bank_details: string | null
+          company_name: string
+          created_at: string
+          currency_code: string
+          currency_symbol: string
+          delivery_details: string | null
+          email: string | null
+          id: string
+          invoice_prefix: string
+          logo_url: string | null
+          pdf_template: string
+          phone: string | null
+          postal_code: string | null
+          quote_prefix: string
+          seal_url: string | null
+          signature_url: string | null
+          symbol_position: string
+          terms_conditions: string | null
+          uen: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address?: string | null
+          bank_details?: string | null
+          company_name: string
+          created_at?: string
+          currency_code?: string
+          currency_symbol?: string
+          delivery_details?: string | null
+          email?: string | null
+          id?: string
+          invoice_prefix?: string
+          logo_url?: string | null
+          pdf_template?: string
+          phone?: string | null
+          postal_code?: string | null
+          quote_prefix?: string
+          seal_url?: string | null
+          signature_url?: string | null
+          symbol_position?: string
+          terms_conditions?: string | null
+          uen?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string | null
+          bank_details?: string | null
+          company_name?: string
+          created_at?: string
+          currency_code?: string
+          currency_symbol?: string
+          delivery_details?: string | null
+          email?: string | null
+          id?: string
+          invoice_prefix?: string
+          logo_url?: string | null
+          pdf_template?: string
+          phone?: string | null
+          postal_code?: string | null
+          quote_prefix?: string
+          seal_url?: string | null
+          signature_url?: string | null
+          symbol_position?: string
+          terms_conditions?: string | null
+          uen?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      invoice_items: {
+        Row: {
+          amount: number
+          description: string | null
+          discount: number
+          id: string
+          invoice_id: string
+          item_name: string
+          notes: string | null
+          quantity: number
+          show_notes: boolean
+          sort_order: number
+          unit: string | null
+          unit_price: number
+        }
+        Insert: {
+          amount?: number
+          description?: string | null
+          discount?: number
+          id?: string
+          invoice_id: string
+          item_name: string
+          notes?: string | null
+          quantity?: number
+          show_notes?: boolean
+          sort_order?: number
+          unit?: string | null
+          unit_price?: number
+        }
+        Update: {
+          amount?: number
+          description?: string | null
+          discount?: number
+          id?: string
+          invoice_id?: string
+          item_name?: string
+          notes?: string | null
+          quantity?: number
+          show_notes?: boolean
+          sort_order?: number
+          unit?: string | null
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoice_sequences: {
+        Row: {
+          company_id: string
+          current_number: number
+        }
+        Insert: {
+          company_id: string
+          current_number?: number
+        }
+        Update: {
+          company_id?: string
+          current_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_sequences_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: true
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          additional_note: string | null
+          balance_due: number
+          client_id: string
+          company_id: string
+          contact_person: string | null
+          created_at: string
+          currency: string
+          delivery: string | null
+          discount: number
+          due_date: string | null
+          id: string
+          images: string[]
+          invoice_date: string
+          invoice_number: string | null
+          notes: string | null
+          paid_amount: number
+          pdf_template: string | null
+          project_location: string | null
+          quote_ref: string | null
+          show_bank: boolean
+          show_delivery: boolean
+          show_seal: boolean
+          show_signature: boolean
+          show_status_stamp: boolean
+          show_terms: boolean
+          status: string
+          subject: string | null
+          subtotal: number
+          terms: string | null
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          additional_note?: string | null
+          balance_due?: number
+          client_id: string
+          company_id: string
+          contact_person?: string | null
+          created_at?: string
+          currency?: string
+          delivery?: string | null
+          discount?: number
+          due_date?: string | null
+          id?: string
+          images?: string[]
+          invoice_date?: string
+          invoice_number?: string | null
+          notes?: string | null
+          paid_amount?: number
+          pdf_template?: string | null
+          project_location?: string | null
+          quote_ref?: string | null
+          show_bank?: boolean
+          show_delivery?: boolean
+          show_seal?: boolean
+          show_signature?: boolean
+          show_status_stamp?: boolean
+          show_terms?: boolean
+          status?: string
+          subject?: string | null
+          subtotal?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          additional_note?: string | null
+          balance_due?: number
+          client_id?: string
+          company_id?: string
+          contact_person?: string | null
+          created_at?: string
+          currency?: string
+          delivery?: string | null
+          discount?: number
+          due_date?: string | null
+          id?: string
+          images?: string[]
+          invoice_date?: string
+          invoice_number?: string | null
+          notes?: string | null
+          paid_amount?: number
+          pdf_template?: string | null
+          project_location?: string | null
+          quote_ref?: string | null
+          show_bank?: boolean
+          show_delivery?: boolean
+          show_seal?: boolean
+          show_signature?: boolean
+          show_status_stamp?: boolean
+          show_terms?: boolean
+          status?: string
+          subject?: string | null
+          subtotal?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          invoice_id: string
+          payment_date: string
+          payment_method: string
+          reference_number: string | null
+          remarks: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          invoice_id: string
+          payment_date?: string
+          payment_method: string
+          reference_number?: string | null
+          remarks?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          invoice_id?: string
+          payment_date?: string
+          payment_method?: string
+          reference_number?: string | null
+          remarks?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      quote_items: {
+        Row: {
+          amount: number
+          description: string | null
+          discount: number
+          id: string
+          item_name: string
+          notes: string | null
+          quantity: number
+          quote_id: string
+          show_notes: boolean
+          sort_order: number
+          unit: string | null
+          unit_price: number
+        }
+        Insert: {
+          amount?: number
+          description?: string | null
+          discount?: number
+          id?: string
+          item_name: string
+          notes?: string | null
+          quantity?: number
+          quote_id: string
+          show_notes?: boolean
+          sort_order?: number
+          unit?: string | null
+          unit_price?: number
+        }
+        Update: {
+          amount?: number
+          description?: string | null
+          discount?: number
+          id?: string
+          item_name?: string
+          notes?: string | null
+          quantity?: number
+          quote_id?: string
+          show_notes?: boolean
+          sort_order?: number
+          unit?: string | null
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quote_items_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quote_sequences: {
+        Row: {
+          company_id: string
+          current_number: number
+        }
+        Insert: {
+          company_id: string
+          current_number?: number
+        }
+        Update: {
+          company_id?: string
+          current_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quote_sequences_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: true
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quotes: {
+        Row: {
+          additional_note: string | null
+          client_id: string
+          company_id: string
+          contact_person: string | null
+          created_at: string
+          currency: string
+          delivery: string | null
+          discount: number
+          expiry_date: string | null
+          id: string
+          images: string[]
+          notes: string | null
+          pdf_template: string | null
+          project_location: string | null
+          quote_date: string
+          quote_number: string | null
+          show_bank: boolean
+          show_delivery: boolean
+          show_seal: boolean
+          show_signature: boolean
+          show_status_stamp: boolean
+          show_terms: boolean
+          status: string
+          subject: string | null
+          subtotal: number
+          terms: string | null
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          additional_note?: string | null
+          client_id: string
+          company_id: string
+          contact_person?: string | null
+          created_at?: string
+          currency?: string
+          delivery?: string | null
+          discount?: number
+          expiry_date?: string | null
+          id?: string
+          images?: string[]
+          notes?: string | null
+          pdf_template?: string | null
+          project_location?: string | null
+          quote_date?: string
+          quote_number?: string | null
+          show_bank?: boolean
+          show_delivery?: boolean
+          show_seal?: boolean
+          show_signature?: boolean
+          show_status_stamp?: boolean
+          show_terms?: boolean
+          status?: string
+          subject?: string | null
+          subtotal?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          additional_note?: string | null
+          client_id?: string
+          company_id?: string
+          contact_person?: string | null
+          created_at?: string
+          currency?: string
+          delivery?: string | null
+          discount?: number
+          expiry_date?: string | null
+          id?: string
+          images?: string[]
+          notes?: string | null
+          pdf_template?: string | null
+          project_location?: string | null
+          quote_date?: string
+          quote_number?: string | null
+          show_bank?: boolean
+          show_delivery?: boolean
+          show_seal?: boolean
+          show_signature?: boolean
+          show_status_stamp?: boolean
+          show_terms?: boolean
+          status?: string
+          subject?: string | null
+          subtotal?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotes_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_company_owner: { Args: { _company_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
