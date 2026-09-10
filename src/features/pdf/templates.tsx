@@ -1,5 +1,6 @@
 import { Document, Page, Text, View, StyleSheet, Image, Font } from "@react-pdf/renderer";
 import type { Company, Client, Invoice, InvoiceItem, Payment, Quote, QuoteItem, PdfTemplateId } from "@/lib/db";
+import { parseDocImages } from "@/lib/doc-images";
 import { resolveNotes, resolveTerms, resolveDelivery } from "@/lib/defaults";
 import { ADDITIONAL_NOTE_TOKENS } from "@/features/additional-note/layout";
 
