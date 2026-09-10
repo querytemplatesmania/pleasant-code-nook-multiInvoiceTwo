@@ -18,6 +18,7 @@ import { AdditionalNoteCard } from "@/features/additional-note/AdditionalNoteCar
 import { toast } from "sonner";
 // @react-pdf/renderer and InvoicePdf are imported lazily inside handlers to keep them out of the SSR bundle.
 import { resolveNotes, resolveTerms, resolveDelivery } from "@/lib/defaults";
+import { parseDocImages } from "@/lib/doc-images";
 
 export const Route = createFileRoute("/_authenticated/invoices/$id/")({
   component: InvoiceDetail,
@@ -151,13 +152,14 @@ function InvoiceDetail() {
           </CardContent>
         </Card>
 
-        {(inv.images ?? []).length > 0 && (
+        {parseDocImages(inv.images).length > 0 && (
         <Card>
           <CardHeader><CardTitle>Images</CardTitle></CardHeader>
           <CardContent className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-            {(inv.images ?? []).map((url, i) => (
-              <a key={url} href={url} target="_blank" rel="noreferrer" className="rounded-md border overflow-hidden">
-                <img src={url} alt={`Attachment ${i + 1}`} className="w-full h-24 object-cover" />
+            {parseDocImages(inv.images).map((img, i) => (
+              <a key={`${img.url}-${i}`} href={img.url} target="_blank" rel="noreferrer" className="rounded-md border overflow-hidden block">
+                {img.caption && <h2 className="px-2 pt-2 text-sm font-semibold truncate">{img.caption}</h2>}
+                <img src={img.url} alt={img.caption || `Attachment ${i + 1}`} className="w-full h-24 object-cover" />
               </a>
             ))}
           </CardContent>

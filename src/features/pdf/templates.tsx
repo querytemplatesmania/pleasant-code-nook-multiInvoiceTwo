@@ -1,5 +1,6 @@
 import { Document, Page, Text, View, StyleSheet, Image, Font } from "@react-pdf/renderer";
 import type { Company, Client, Invoice, InvoiceItem, Payment, Quote, QuoteItem, PdfTemplateId } from "@/lib/db";
+import { parseDocImages } from "@/lib/doc-images";
 import { resolveNotes, resolveTerms, resolveDelivery } from "@/lib/defaults";
 import { ADDITIONAL_NOTE_TOKENS } from "@/features/additional-note/layout";
 
@@ -944,16 +945,19 @@ export function TemplatedPdf({
  * can never collide with the document body.
  */
 function AttachmentImages({ images, variant }: { images?: string[] | null; variant: TemplateVariant }) {
-  const list = (images ?? []).filter(Boolean);
+  const list = parseDocImages(images);
   if (!list.length) return null;
   return (
     <View break>
       <Text style={{ fontSize: 10, fontWeight: 700, color: variant.accent, marginBottom: 8, letterSpacing: 0.8 }}>
         ATTACHED IMAGES
       </Text>
-      {list.map((src, i) => (
-        <View key={`${src}-${i}`} style={{ marginBottom: 12 }} wrap={false}>
-          <Image src={src} style={{ width: "100%", objectFit: "contain" }} />
+      {list.map((img, i) => (
+        <View key={`${img.url}-${i}`} style={{ marginBottom: 12 }} wrap={false}>
+          {img.caption ? (
+            <Text style={{ fontSize: 14, fontWeight: 700, color: "#111827", marginBottom: 4 }}>{img.caption}</Text>
+          ) : null}
+          <Image src={img.url} style={{ width: "100%", objectFit: "contain" }} />
         </View>
       ))}
     </View>
