@@ -18,6 +18,7 @@ import { AdditionalNoteCard } from "@/features/additional-note/AdditionalNoteCar
 import { toast } from "sonner";
 // @react-pdf/renderer and InvoicePdf are imported lazily inside handlers to keep them out of the SSR bundle.
 import { resolveNotes, resolveTerms, resolveDelivery } from "@/lib/defaults";
+import { parseDocImages } from "@/lib/doc-images";
 
 export const Route = createFileRoute("/_authenticated/invoices/$id/")({
   component: InvoiceDetail,

@@ -12,6 +12,7 @@ import { ArrowLeft, Download, Pencil, Plus, Printer } from "lucide-react";
 import { formatDate, formatMoney } from "@/lib/format";
 // @react-pdf/renderer and QuotePdf are imported lazily inside handlers to keep them out of the SSR bundle.
 import { resolveNotes, resolveTerms, resolveDelivery } from "@/lib/defaults";
+import { parseDocImages } from "@/lib/doc-images";
 import { AdditionalNoteCard } from "@/features/additional-note/AdditionalNoteCard";
 
 export const Route = createFileRoute("/_authenticated/quotes/$id/")({
