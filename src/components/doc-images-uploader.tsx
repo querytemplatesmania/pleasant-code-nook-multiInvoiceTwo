@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trash2, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
+import { parseDocImages, serializeDocImage } from "@/lib/doc-images";
 
 export const MAX_DOC_IMAGES = 10;
 
@@ -13,6 +14,7 @@ export const MAX_DOC_IMAGES = 10;
  * Optional image attachments for an invoice / quote.
  * Files go to the existing `company-assets` bucket under `<user>/docs/…`
  * and we persist long-lived signed URLs so the PDF renderer can fetch them.
+ * Each image can carry a caption that renders as a heading above it.
  */
 export function DocImagesUploader({
   images,
@@ -25,10 +27,11 @@ export function DocImagesUploader({
 }) {
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
+  const parsed = parseDocImages(images);
 
   const handleFiles = async (files: FileList | null) => {
     if (!files?.length) return;
-    const room = MAX_DOC_IMAGES - images.length;
+    const room = MAX_DOC_IMAGES - parsed.length;
     if (room <= 0) {
       toast.error(`You can attach up to ${MAX_DOC_IMAGES} images.`);
       return;
@@ -54,6 +57,14 @@ export function DocImagesUploader({
     }
   };
 
+  const setCaption = (index: number, caption: string) => {
+    onChange(parsed.map((img, i) => serializeDocImage(i === index ? { ...img, caption } : img)));
+  };
+
+  const remove = (index: number) => {
+    onChange(parsed.filter((_, i) => i !== index).map(serializeDocImage));
+  };
+
   return (
     <Card>
       <CardHeader><CardTitle>{title}</CardTitle></CardHeader>
@@ -63,29 +74,37 @@ export function DocImagesUploader({
             type="file"
             accept="image/*"
             multiple
-            disabled={busy || images.length >= MAX_DOC_IMAGES}
+            disabled={busy || parsed.length >= MAX_DOC_IMAGES}
             onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
             className="max-w-xs"
           />
           {busy && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
           <span className="text-xs text-muted-foreground">
-            {images.length}/{MAX_DOC_IMAGES} attached · shown full width at the end of the PDF
+            {parsed.length}/{MAX_DOC_IMAGES} attached · shown full width at the end of the PDF
           </span>
         </div>
-        {images.length > 0 && (
+        {parsed.length > 0 && (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-            {images.map((url, i) => (
-              <div key={url} className="relative group rounded-md border overflow-hidden bg-muted/30">
-                <img src={url} alt={`Attachment ${i + 1}`} className="w-full h-24 object-cover" />
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="secondary"
-                  className="absolute top-1 right-1 h-7 w-7"
-                  onClick={() => onChange(images.filter((u) => u !== url))}
-                >
-                  <Trash2 className="h-3.5 w-3.5 text-rose-600" />
-                </Button>
+            {parsed.map((img, i) => (
+              <div key={`${img.url}-${i}`} className="space-y-2">
+                <div className="relative group rounded-md border overflow-hidden bg-muted/30">
+                  <img src={img.url} alt={img.caption || `Attachment ${i + 1}`} className="w-full h-24 object-cover" />
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="secondary"
+                    className="absolute top-1 right-1 h-7 w-7"
+                    onClick={() => remove(i)}
+                  >
+                    <Trash2 className="h-3.5 w-3.5 text-rose-600" />
+                  </Button>
+                </div>
+                <Input
+                  value={img.caption}
+                  placeholder="Caption (heading)"
+                  onChange={(e) => setCaption(i, e.target.value)}
+                  className="h-8 text-xs"
+                />
               </div>
             ))}
           </div>
